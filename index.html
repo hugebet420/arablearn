@@ -96,7 +96,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stro
 .section-head{text-align:center;margin-bottom:44px}
 .section-head .eyebrow{display:block;margin-bottom:14px}
 .section-head h2{font-family:var(--serif);font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.12}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .feat{border-radius:var(--r);padding:28px 26px 30px;transition:transform .4s var(--ease),border-color .3s}
 .feat:hover{transform:translateY(-3px);border-color:rgba(201,169,106,.28)}
 .feat svg.i{width:30px;height:30px;color:var(--gold);stroke-width:1.2;margin-bottom:22px}
@@ -170,7 +170,7 @@ main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:20px 16px 60px}
 .home-header{margin:10px 0 30px}
 .home-welcome .sup{font-size:.7rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
 .home-welcome .wname{font-family:var(--serif);font-size:clamp(2.2rem,6vw,3.2rem);line-height:1.1;margin-top:6px}
-.home-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 14px;align-content:start}
+.home-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px 14px;align-content:start}
 .home-tile{border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0}
 .ti{width:100%;aspect-ratio:1/1;border-radius:26px;display:grid;place-items:center;color:var(--gold);position:relative;overflow:hidden;
   background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .45s var(--ease),border-color .3s,color .3s}
@@ -410,6 +410,88 @@ table.ar-table .at-tip{font-size:.8rem;color:var(--mute)}
 .ld-nav button{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:100px;padding:10px 16px;font-size:.85rem;color:var(--text)}
 .ld-nav button:hover{border-color:rgba(201,169,106,.4)}
 
+/* ══════════ Modules Croyance & Jurisprudence ══════════ */
+.mod-intro{color:var(--mute);font-size:.95rem;line-height:1.65;max-width:620px;margin:-8px 0 20px}
+.mod-note{color:var(--mute2);font-size:.8rem;line-height:1.6;margin-top:22px;max-width:620px}
+.mod-progress{margin-bottom:18px}
+.mp-top{display:flex;justify-content:space-between;font-size:.82rem;color:var(--mute);margin-bottom:8px}
+.cours-card .st{display:inline-block;margin-top:8px;font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line2);border-radius:100px;padding:3px 10px}
+.cours-card .st.ok{color:var(--good);border-color:rgba(111,207,151,.4)}
+.cours-card .st.ko{color:var(--warm);border-color:rgba(224,135,90,.4)}
+.cours-card.done .cc-num{color:var(--good)}
+.cours-card .cc-num svg.i{width:26px;height:26px;stroke-width:1.6}
+.exam-card{margin-top:14px;border-radius:var(--r);padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-color:rgba(201,169,106,.3)}
+.exam-card h3{font-family:var(--serif);font-size:1.35rem;margin:6px 0 6px}
+.exam-card p{color:var(--mute);font-size:.88rem;line-height:1.55}
+.exam-card p b{color:var(--gold2);font-weight:500}
+.eval-card{margin:44px 0 10px;border-radius:var(--r);padding:28px 26px;text-align:center;background:linear-gradient(180deg,rgba(201,169,106,.12),rgba(201,169,106,.03));border:1px solid rgba(201,169,106,.32)}
+.eval-card.done{background:linear-gradient(180deg,rgba(111,207,151,.1),rgba(111,207,151,.02));border-color:rgba(111,207,151,.35)}
+.eval-card h3{font-family:var(--serif);font-size:1.7rem;margin:8px 0}
+.eval-card p{color:var(--mute);font-size:.92rem;margin-bottom:20px}
+.eval-card p b{color:var(--text);font-weight:500}
+.quote{margin:18px 0;border-radius:18px;padding:22px 22px 18px;background:rgba(255,255,255,.03);border:1px solid var(--line);position:relative}
+.quote.verse{border-color:rgba(201,169,106,.3);background:radial-gradient(circle at 50% 0,rgba(201,169,106,.09),transparent 70%),rgba(255,255,255,.02)}
+.q-ar{font-family:var(--arab);font-size:1.75rem;line-height:1.95;color:var(--gold2);direction:rtl;text-align:center;margin-bottom:12px}
+.quote figcaption{display:flex;flex-direction:column;gap:6px;text-align:center}
+.quote figcaption span{font-family:var(--serif);font-style:italic;font-size:1.08rem;line-height:1.55;color:var(--text)}
+.quote cite{font-style:normal;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.quote.hadith figcaption span{font-size:1rem}
+.retenir{margin:22px 0;border-radius:20px;padding:20px;background:rgba(201,169,106,.05);border:1px solid rgba(201,169,106,.25)}
+.ret-title{font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.ret-grid{display:flex;flex-wrap:wrap;gap:10px}
+.ret-grid>.ret-item{flex:1 1 calc((100% - (var(--c,3) - 1) * 10px) / var(--c,3));min-width:0}
+.ret-item{display:flex;flex-direction:column;gap:4px;padding:14px 14px 12px;border-radius:14px;background:rgba(11,13,18,.55);border:1px solid var(--line);position:relative}
+.ret-n{font-size:.7rem;color:var(--gold);font-weight:600;letter-spacing:.06em}
+.ret-item b{font-weight:500;font-size:.95rem;line-height:1.35}
+.ret-item small{font-size:.8rem;color:var(--mute);line-height:1.4}
+.ret-grid.flow .ret-item:not(:last-child)::after{content:'›';position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:1.1rem;z-index:1}
+.ex-box{margin:22px 0;border-radius:20px;padding:20px;background:rgba(255,255,255,.035);border:1px dashed rgba(201,169,106,.4)}
+.ex-kind{font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.ex-q{font-family:var(--serif);font-size:1.18rem;line-height:1.4;margin-bottom:14px}
+.ex-choices{display:flex;flex-direction:column;gap:8px}
+.ex-choice{text-align:left;border-radius:12px;padding:12px 14px;font-size:.92rem;background:rgba(255,255,255,.04);border:1px solid var(--line2);transition:border-color .2s,background .2s}
+.ex-choice:hover:not(:disabled){border-color:rgba(201,169,106,.5)}
+.ex-choice.correct,.vf-btns button.correct{border-color:rgba(111,207,151,.6);background:var(--goodd)}
+.ex-choice.wrong,.vf-btns button.wrong{border-color:rgba(224,135,90,.6);background:var(--warmd)}
+.ex-choice:disabled:not(.correct):not(.wrong){opacity:.45}
+.ex-fb,.vf-fb{display:none;margin-top:12px;border-radius:12px;padding:12px 14px;font-size:.9rem;line-height:1.55}
+.ex-fb.show,.vf-fb.show{display:block;animation:rise .35s var(--ease)}
+.ex-fb b,.vf-fb b{display:block;font-size:.64rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:3px}
+.ex-fb.ok,.vf-fb.ok{background:var(--goodd)} .ex-fb.ok b,.vf-fb.ok b{color:var(--good)}
+.ex-fb.ko,.vf-fb.ko{background:var(--warmd)} .ex-fb.ko b,.vf-fb.ko b{color:var(--warm)}
+.vf-row{padding:12px 0;border-bottom:1px solid var(--line)}
+.vf-row:last-child{border-bottom:none}
+.vf-row p{font-size:.95rem;line-height:1.55;margin-bottom:10px}
+.vf-btns{display:flex;gap:8px}
+.vf-btns button{flex:1;max-width:140px;border-radius:100px;padding:9px 0;font-size:.86rem;background:rgba(255,255,255,.04);border:1px solid var(--line2)}
+.vf-btns button:hover:not(:disabled){border-color:rgba(201,169,106,.5)}
+.vf-btns button:disabled:not(.correct):not(.wrong){opacity:.4}
+.ord-answer{list-style:none;counter-reset:o;display:flex;flex-direction:column;gap:6px;min-height:44px;margin-bottom:12px;padding:8px;border-radius:12px;background:rgba(11,13,18,.5);border:1px solid var(--line)}
+.ord-answer:empty::before{content:'Touche les étapes ci-dessous dans le bon ordre';color:var(--mute2);font-size:.84rem;padding:6px}
+.ord-answer li{counter-increment:o;font-size:.9rem;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04)}
+.ord-answer li::before{content:counter(o) '. ';color:var(--gold)}
+.ord-answer li.ok{background:var(--goodd)} .ord-answer li.ko{background:var(--warmd)}
+.ord-pool{display:flex;flex-wrap:wrap;gap:8px}
+.ord-chip{border-radius:100px;padding:9px 14px;font-size:.86rem;background:rgba(255,255,255,.05);border:1px solid var(--line2);text-align:left}
+.ord-chip:hover:not(:disabled){border-color:rgba(201,169,106,.5)}
+.ord-chip:disabled{display:none}
+.ex-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.btn.sm{padding:10px 18px;font-size:.85rem}
+.match-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.match-l{font-size:.92rem;font-weight:500}
+.match-row select{width:100%;font-size:.86rem;color:var(--text);background:rgba(255,255,255,.05);border:1px solid var(--line2);border-radius:10px;padding:9px 10px}
+.match-row select option{background:#12151c}
+.match-row select.ok{border-color:rgba(111,207,151,.6)} .match-row select.ko{border-color:rgba(224,135,90,.6)}
+.gl{border-bottom:1px dotted rgba(230,207,155,.75);cursor:help;outline:none}
+.gl:focus-visible{background:rgba(201,169,106,.15);border-radius:3px}
+#gl-tip{position:fixed;z-index:500;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;
+  background:#161a22;border:1px solid rgba(201,169,106,.4);border-radius:14px;padding:12px 14px;font-size:.84rem;line-height:1.55;color:var(--text);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+#gl-tip.show{opacity:1;transform:none}
+#gl-tip b{display:block;color:var(--gold2);font-weight:500;margin-bottom:3px}
+.rv-exp{font-size:.84rem;color:var(--mute);margin-top:4px}
+.rv-from{color:var(--mute2)}
+.score-ring.pass{background:conic-gradient(var(--good) calc(var(--p)*1%),rgba(255,255,255,.07) 0)}
+
 /* ══════════ Responsive ══════════ */
 @media(max-width:860px){
   .features{grid-template-columns:1fr 1fr}
@@ -420,8 +502,13 @@ table.ar-table .at-tip{font-size:.8rem;color:var(--mute)}
   .serie-card{min-height:0}
   .sc-title{margin-top:18px}
 }
+@media(max-width:860px){.home-grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:600px){
   .features{grid-template-columns:1fr}
+  .exam-card{flex-direction:column;align-items:flex-start}
+  .match-row{grid-template-columns:1fr;gap:6px}
+  .ret-grid.flow .ret-item::after{display:none}
+  .ret-grid>.ret-item{flex-basis:calc(50% - 5px)}
   .home-launcher{justify-content:flex-start;padding-bottom:0}
   .home-header{margin:4px 0 20px}
   .home-grid{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;flex:1;gap:10px}
@@ -464,6 +551,8 @@ table.ar-table .at-tip{font-size:.8rem;color:var(--mute)}
     <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
     <symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.7 6.5 6.5 2.7-6.5 2.7L12 21.2l-2.7-6.5L2.8 12l6.5-2.7z"/><rect x="6.2" y="6.2" width="11.6" height="11.6" transform="rotate(45 12 12)"/></symbol>
+    <symbol id="i-mihrab" viewBox="0 0 24 24"><path d="M5.5 21V11a6.5 6.5 0 0 1 13 0v10"/><path d="M3.5 21h17"/><path d="M9.5 21v-5.5a2.5 2.5 0 0 1 5 0V21"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   </defs>
 </svg>
@@ -496,6 +585,8 @@ table.ar-table .at-tip{font-size:.8rem;color:var(--mute)}
       <div class="feat glass"><svg class="i"><use href="#i-alpha"/></svg><h3>Alphabet interactif</h3><p>Les 28&nbsp;lettres, leurs 4&nbsp;formes, leur prononciation et 4&nbsp;mots d'exemple chacune.</p></div>
       <div class="feat glass"><svg class="i"><use href="#i-child"/></svg><h3>Niveau Enfant</h3><p>20&nbsp;leçons : salutations, animaux, école, nombres, métiers, une première histoire…</p></div>
       <div class="feat glass"><svg class="i"><use href="#i-cap"/></svg><h3>Niveau Adulte</h3><p>40&nbsp;leçons : grammaire complète, dialogues de la vie courante, contes et presse.</p></div>
+      <div class="feat glass"><svg class="i"><use href="#i-star"/></svg><h3>Croyance</h3><p>12&nbsp;leçons sur le tawḥīd et la foi, avec exercices et évaluation à valider.</p></div>
+      <div class="feat glass"><svg class="i"><use href="#i-mihrab"/></svg><h3>Jurisprudence</h3><p>12&nbsp;leçons : ablutions, prière, jeûne, pas à pas, avec évaluation à valider.</p></div>
       <div class="feat glass"><svg class="i"><use href="#i-check"/></svg><h3>QCM corrigés</h3><p>50&nbsp;séries, 750&nbsp;questions, une série par leçon, chaque réponse expliquée.</p></div>
       <div class="feat glass"><svg class="i"><use href="#i-book"/></svg><h3>Vocabulaire</h3><p>Plus de 700&nbsp;mots en 7&nbsp;thèmes, avec pluriels et verbes au présent.</p></div>
       <div class="feat glass"><svg class="i"><use href="#i-chat"/></svg><h3>Assistant</h3><p>Une règle, une expression ou « comment dit-on… ? » : l'assistant vous répond.</p></div>
@@ -516,6 +607,7 @@ table.ar-table .at-tip{font-size:.8rem;color:var(--mute)}
         <li><svg class="i"><use href="#i-tick"/></svg>60&nbsp;leçons, niveaux enfant et adulte</li>
         <li><svg class="i"><use href="#i-tick"/></svg>50&nbsp;séries de QCM, 750&nbsp;questions</li>
         <li><svg class="i"><use href="#i-tick"/></svg>Plus de 700&nbsp;mots de vocabulaire</li>
+        <li><svg class="i"><use href="#i-tick"/></svg>Modules Croyance et Jurisprudence évalués</li>
         <li><svg class="i"><use href="#i-tick"/></svg>Assistant et suivi de progression</li>
       </ul>
       <button class="btn-big" onclick="openLogin('register')">Commencer gratuitement</button>
@@ -578,6 +670,8 @@ table.ar-table .at-tip{font-size:.8rem;color:var(--mute)}
           <button class="home-tile" onclick="goto('alphabet')"><span class="ti"><svg class="i"><use href="#i-alpha"/></svg></span><span class="tn">Alphabet</span></button>
           <button class="home-tile" onclick="goto('enfant')"><span class="ti"><svg class="i"><use href="#i-child"/></svg></span><span class="tn">Cours Enfant</span></button>
           <button class="home-tile" onclick="goto('adulte')"><span class="ti"><svg class="i"><use href="#i-cap"/></svg></span><span class="tn">Cours Adulte</span></button>
+          <button class="home-tile" onclick="goto('croyance')"><span class="ti"><svg class="i"><use href="#i-star"/></svg></span><span class="tn">Croyance</span></button>
+          <button class="home-tile" onclick="goto('fiqh')"><span class="ti"><svg class="i"><use href="#i-mihrab"/></svg></span><span class="tn">Jurisprudence</span></button>
           <button class="home-tile" onclick="goto('qcm')"><span class="ti"><svg class="i"><use href="#i-check"/></svg></span><span class="tn">QCM</span></button>
           <button class="home-tile" onclick="goto('vocab')"><span class="ti"><svg class="i"><use href="#i-book"/></svg></span><span class="tn">Vocabulaire</span></button>
           <button class="home-tile" onclick="goto('chat')"><span class="ti"><svg class="i"><use href="#i-chat"/></svg></span><span class="tn">Assistant</span></button>
@@ -607,6 +701,26 @@ table.ar-table .at-tip{font-size:.8rem;color:var(--mute)}
       <button class="back" onclick="goto('home')"><svg class="i"><use href="#i-back"/></svg>Accueil</button>
       <div class="view-head"><div><span class="eyebrow">Niveau Adulte</span><h2>Comprendre la langue</h2></div></div>
       <div class="cours-list" id="cours-list-adulte"></div>
+    </section>
+
+    <!-- CROYANCE -->
+    <section class="view" id="view-croyance">
+      <button class="back" onclick="goto('home')"><svg class="i"><use href="#i-back"/></svg>Accueil</button>
+      <div class="view-head"><div><span class="eyebrow">Module · 12&nbsp;leçons évaluées</span><h2>Croyance</h2></div></div>
+      <p class="mod-intro">Le tawḥīd, les attestations de foi, le chirk et le repentir, expliqués pas à pas. Chaque leçon contient des exercices et se termine par une évaluation : il faut 8&nbsp;bonnes réponses sur 10 pour la valider.</p>
+      <div class="mod-progress" id="mod-progress-croyance"></div>
+      <div class="cours-list" id="cours-list-croyance"></div>
+      <p class="mod-note">Cours rédigés d'après les thèmes des épîtres de l'imam Ibn Bāz et de l'imam Muḥammad ibn ʿAbd al-Wahhāb. Ils sont une introduction et ne remplacent pas l'enseignement d'un savant : vérifiez auprès d'un enseignant qualifié.</p>
+    </section>
+
+    <!-- JURISPRUDENCE -->
+    <section class="view" id="view-fiqh">
+      <button class="back" onclick="goto('home')"><svg class="i"><use href="#i-back"/></svg>Accueil</button>
+      <div class="view-head"><div><span class="eyebrow">Module · 12&nbsp;leçons évaluées</span><h2>Jurisprudence</h2></div></div>
+      <p class="mod-intro">La purification, les ablutions, la prière et le jeûne, avec la méthode pas à pas. Chaque leçon contient des exercices et se termine par une évaluation : il faut 8&nbsp;bonnes réponses sur 10 pour la valider.</p>
+      <div class="mod-progress" id="mod-progress-fiqh"></div>
+      <div class="cours-list" id="cours-list-fiqh"></div>
+      <p class="mod-note">Avis présentés selon les leçons de l'imam Ibn Bāz, avec les principales divergences des écoles, notamment malikite. Pour une question personnelle, interrogez un savant ou un enseignant de confiance.</p>
     </section>
 
     <!-- LECTURE D'UN COURS -->
@@ -683,20 +797,26 @@ table.ar-table .at-tip{font-size:.8rem;color:var(--mute)}
   <div class="letter-body" id="letter-detail-body"></div>
 </div>
 
-<script src="data.js?v=5"></script>
-<script src="content/helpers.js?v=5"></script>
-<script src="content/vocab.js?v=5"></script>
-<script src="content/lettres.js?v=5"></script>
-<script src="content/cours-enfant.js?v=5"></script>
-<script src="content/cours-adulte-1.js?v=5"></script>
-<script src="content/cours-adulte-2.js?v=5"></script>
-<script src="content/cours-2-enfant.js?v=5"></script>
-<script src="content/cours-2-adulte.js?v=5"></script>
-<script src="content/qcm-enfant.js?v=5"></script>
-<script src="content/qcm-adulte-1.js?v=5"></script>
-<script src="content/qcm-adulte-2.js?v=5"></script>
-<script src="content/qcm-2.js?v=5"></script>
-<script src="content/chat.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="data.js?v=6"></script>
+<script src="content/helpers.js?v=6"></script>
+<script src="content/vocab.js?v=6"></script>
+<script src="content/lettres.js?v=6"></script>
+<script src="content/cours-enfant.js?v=6"></script>
+<script src="content/cours-adulte-1.js?v=6"></script>
+<script src="content/cours-adulte-2.js?v=6"></script>
+<script src="content/cours-2-enfant.js?v=6"></script>
+<script src="content/cours-2-adulte.js?v=6"></script>
+<script src="content/qcm-enfant.js?v=6"></script>
+<script src="content/qcm-adulte-1.js?v=6"></script>
+<script src="content/qcm-adulte-2.js?v=6"></script>
+<script src="content/qcm-2.js?v=6"></script>
+<script src="content/chat.js?v=6"></script>
+<script src="content/religion-glossaire.js?v=6"></script>
+<script src="content/croyance-1.js?v=6"></script>
+<script src="content/croyance-2.js?v=6"></script>
+<script src="content/fiqh-1.js?v=6"></script>
+<script src="content/fiqh-2.js?v=6"></script>
+<script src="app.js?v=6"></script>
+<script src="modules.js?v=8"></script>
 </body>
 </html>

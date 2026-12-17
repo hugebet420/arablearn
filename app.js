@@ -505,7 +505,7 @@ function runSearch(val) {
     const txt = (c.title+' '+c.subtitle+' '+c.blocks.map(b=>b.v||'').join(' ')).toLowerCase();
     if (txt.includes(q)) {
       const idx = txt.indexOf(q);
-      hits.push({ icon:c.icon, part:c.level==='enfant'?'Cours Enfant':'Cours Adulte', label:c.title, snip:txt.slice(Math.max(0,idx-50),idx+80), cb:`openCours('${c.id}')` });
+      hits.push({ icon:c.icon, part:({enfant:'Cours Enfant',adulte:'Cours Adulte',croyance:'Croyance',fiqh:'Jurisprudence'})[c.level]||'Cours', label:c.title, snip:txt.slice(Math.max(0,idx-50),idx+80), cb:`openCours('${c.id}')` });
     }
   });
   VOCAB.forEach(e => {

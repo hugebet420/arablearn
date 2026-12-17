@@ -134,16 +134,28 @@ function openLetter(id) {
         <div class="ld-val">${l.connect ? 'Connectante : se lie à la lettre d\'avant et à celle d\'après.' : 'Non connectante : se lie seulement à la lettre d\'avant.'}</div>
       </div>
     </div>
+    ${l.forms ? `
+    <div class="ld-forms">
+      ${['Isolée', 'Début', 'Milieu', 'Fin'].map((lab, i) => `<div class="ldf"><span class="ldf-ar">${l.forms[i]}</span><span class="ldf-lab">${lab}</span></div>`).join('')}
+    </div>
+    <p class="ldf-note">${l.connect ? 'Elle se lie des deux côtés, d\'où ses 4 formes.' : 'Elle ne se lie jamais à la lettre suivante : sa forme de début est la même que sa forme isolée.'} Lettre ${l.sun ? '<b>solaire</b> : après l\'article الـ, le ل ne se prononce pas.' : '<b>lunaire</b> : après l\'article الـ, on entend le ل.'}</p>` : ''}
     <div class="ld-tip">${l.tip}</div>
     <div class="ld-card glass">
       <div class="ld-section">
-        <div class="ld-label">Exemple</div>
-        <div class="ld-example">
-          <span class="ex-ar">${l.word}</span>
-          <span class="ex-read">${l.wordRead}</span>
-          <span class="ex-mean">${l.wordMean}</span>
+        <div class="ld-label">Exemples</div>
+        <div>
+          ${[[l.word, l.wordRead, l.wordMean], ...(l.more || [])].map(([w, r, m]) => `
+          <div class="ld-example">
+            <span class="ex-ar">${w}</span>
+            <span class="ex-read">${r}</span>
+            <span class="ex-mean">${m}</span>
+          </div>`).join('')}
         </div>
       </div>
+    </div>
+    <div class="ld-nav">
+      ${l.num > 1 ? `<button onclick="openLetter('${LETTERS[l.num - 2].id}')">‹ ${LETTERS[l.num - 2].ar} ${LETTERS[l.num - 2].name}</button>` : '<span></span>'}
+      ${l.num < LETTERS.length ? `<button onclick="openLetter('${LETTERS[l.num].id}')">${LETTERS[l.num].name} ${LETTERS[l.num].ar} ›</button>` : '<span></span>'}
     </div>
   `;
   const ld = document.getElementById('letter-detail');
@@ -223,9 +235,14 @@ function blockToHTML(b) {
 function renderQCM() {
   const grid = document.getElementById('qcm-series-grid');
   if (!grid) return;
+  const groupOf = s => /Enfant/.test(s.sub) ? 'Niveau Enfant' : /Adulte/.test(s.sub) ? 'Niveau Adulte' : 'Les bases';
+  let lastGroup = '';
   grid.innerHTML = QCM_SERIES.map((s, i) => {
     const best = getBestScore(s.id);
-    return `
+    const g = groupOf(s);
+    const head = g !== lastGroup ? `<div class="qcm-group">${g}</div>` : '';
+    lastGroup = g;
+    return head + `
       <div class="serie-card" onclick="startQCM('${s.id}')">
         <div class="sc-icon">${String(i + 1).padStart(2, '0')}</div>
         <div class="sc-title">${s.title}</div>
@@ -253,6 +270,8 @@ function buildQCMQuestion() {
   const q = s.questions[STATE.qcmIdx];
   const total = s.questions.length;
   STATE.qcmAnswered = false;
+  /* on mélange l'ordre des réponses à chaque affichage */
+  STATE.qcmOrder = q.choices.map((_, i) => i).sort(() => Math.random() - .5);
   const area = document.getElementById('qcm-play-area');
   if (!area) return;
   const pct = Math.round((STATE.qcmIdx / total) * 100);
@@ -261,7 +280,7 @@ function buildQCMQuestion() {
     <div class="qcm-counter"><span>${s.title}</span><span>${STATE.qcmIdx + 1} / ${total}</span></div>
     <div class="qcm-question">${q.q}</div>
     <div class="qcm-choices" id="qcm-choices-wrap">
-      ${q.choices.map((c,i)=>`<button class="qcm-choice" onclick="answerQCM(${i})"><span class="k">${'ABCDEF'[i]}</span><span>${c}</span></button>`).join('')}
+      ${STATE.qcmOrder.map((o,i)=>`<button class="qcm-choice" onclick="answerQCM(${i})"><span class="k">${'ABCDEF'[i]}</span><span>${q.choices[o]}</span></button>`).join('')}
     </div>
     <div class="qcm-feedback" id="qcm-fb"></div>
     <button class="qcm-next" id="qcm-next-btn" onclick="qcmNext()" style="display:none">
@@ -274,10 +293,11 @@ function answerQCM(idx) {
   if (STATE.qcmAnswered) return;
   STATE.qcmAnswered = true;
   const q = STATE.qcmSerie.questions[STATE.qcmIdx];
-  const correct = idx === q.ans;
+  const order = STATE.qcmOrder || q.choices.map((_, i) => i);
+  const correct = order[idx] === q.ans;
   document.querySelectorAll('.qcm-choice').forEach((btn, i) => {
     btn.disabled = true;
-    if (i === q.ans) btn.classList.add('correct');
+    if (order[i] === q.ans) btn.classList.add('correct');
     else if (i === idx && !correct) btn.classList.add('wrong');
   });
   const fb = document.getElementById('qcm-fb');
@@ -371,11 +391,14 @@ function initChat() {
   chatInited = true;
   const suggs = document.getElementById('chat-suggs');
   if (suggs) suggs.innerHTML = [
-    'Comment fonctionne la racine triconsonantique ?',
-    'Les 6 lettres non-connectantes',
-    'Qu\'est-ce que la phrase nominale ?',
-    'Comment compter en arabe ?'
-  ].map(q=>`<button class="chat-sugg" onclick="fillChat('${q.replace(/'/,"\\'")}')">${q}</button>`).join('');
+    'Comment dit-on girafe ?',
+    'Les lettres solaires',
+    'Comment former le futur ?',
+    'Que veut dire مَكْتَبَة ?',
+    'Le pluriel brisé',
+    'Quelle heure est-il en arabe ?',
+    'Par où commencer ?',
+  ].map(q=>`<button class="chat-sugg" data-q="${q.replace(/"/g,'&quot;')}" onclick="fillChat(this.dataset.q)">${q}</button>`).join('');
 }
 function fillChat(text) {
   const inp = document.getElementById('chat-input');
@@ -399,16 +422,69 @@ function appendMsg(role, text) {
   wrap.appendChild(div);
   wrap.scrollTop = wrap.scrollHeight;
 }
-function chatAnswer(msg) {
-  const q = msg.toLowerCase();
-  for (const e of CHAT_KB) {
-    if (e.kw.some(k => q.includes(k))) return e.rep;
+/* Dictionnaire de l'assistant : vocabulaire + tableaux des cours */
+const stripAccents = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const stripHarakat = s => s.replace(/[ً-ْٰـ]/g, '');
+let DICT = null;
+function buildDict() {
+  DICT = [];
+  const seen = new Set();
+  const add = (ar, read, fr, src) => {
+    if (!ar || !fr || !/[؀-ۿ]/.test(ar) || /[A-Za-z]/.test(ar)) return;
+    const key = ar + '|' + fr;
+    if (seen.has(key)) return;
+    seen.add(key);
+    const keys = stripAccents(fr).replace(/\(.*?\)/g, '').split(/[\/,;]| ou /).map(s => s.replace(/^(le |la |les |l'|un |une |des |du |de la |il a |il est |elle a )/, '').trim()).filter(Boolean);
+    DICT.push({ ar, read, fr, src, keys, bare: stripHarakat(ar) });
+  };
+  VOCAB.forEach(v => add(v.term, v.read, v.mean, 'Vocabulaire · ' + v.theme));
+  COURSES.forEach(c => c.blocks.forEach(b => {
+    if (b.t === 'arTable') b.rows.forEach(r => add(r[0], r[1], r[2], c.label));
+  }));
+}
+function dictLookup(q) {
+  if (!DICT) buildDict();
+  const m = q.match(/(?:comment (?:on )?(?:dit[- ]on|dire|on dit|se dit|s'appelle)|traduis|tradui(?:re|t)|traduction de|que (?:veut dire|signifie)|ça veut dire quoi|c'est quoi|en arabe)\s*:?\s*(.+)/i);
+  let term = (m ? m[1] : q).replace(/\b(en arabe|en français|en francais|stp|svp|s'il te plait|s'il te plaît)\b/gi, '').replace(/[?!.«»"]/g, '').trim();
+  if (!term || term.split(/\s+/).length > 5) return null;
+  let hits;
+  if (/[؀-ۿ]/.test(term)) {
+    const t = stripHarakat(term);
+    hits = DICT.filter(d => d.bare === t);
+    if (!hits.length) hits = DICT.filter(d => d.bare.includes(t) || t.includes(d.bare)).slice(0, 4);
+  } else {
+    const t = stripAccents(term).replace(/^(le |la |les |l'|un |une |des |du |de la |de l')/, '').trim();
+    if (t.length < 2) return null;
+    hits = DICT.filter(d => d.keys.includes(t));
+    if (!hits.length && m) hits = DICT.filter(d => d.keys.some(k => k.startsWith(t + ' ') || k.split(' ').includes(t))).slice(0, 4);
   }
+  if (!hits || !hits.length) return m ? `Je ne trouve pas « ${esc(term)} » dans le vocabulaire d'ArabLearn. Essayez un mot plus simple, au singulier, ou cherchez-le dans l'onglet Recherche.` : null;
+  return hits.slice(0, 4).map(d => `<b>${esc(d.fr)}</b> = ${d.ar}${d.read ? ' (' + esc(d.read) + ')' : ''} — ${esc(d.src)}`).join('<br>');
+}
+function kbMatch(q, k) {
+  if (/[؀-ۿ]/.test(k)) return q.includes(k);
+  const i = q.indexOf(k);
+  if (i < 0) return false;
+  const before = q[i - 1], after = q[i + k.length];
+  const isL = c => c && /[a-zà-ÿ0-9]/i.test(c);
+  return !isL(before) && (!isL(after) || /^[a-zà-ÿ]{4,}$/i.test(k));
+}
+function chatAnswer(msg) {
+  const q = msg.toLowerCase().replace(/’/g, "'");
+  if (/comment (on )?(dit|dire|se dit)|tradui|traduction|veut dire|signifie|en arabe/.test(q)) {
+    const d = dictLookup(q);
+    if (d) return d;
+  }
+  for (const e of CHAT_KB) {
+    if (e.kw.some(k => kbMatch(q, k))) return e.rep;
+  }
+  const d = dictLookup(q);
+  if (d) return d;
   if (/bonjour|salut|hello|bonsoir|سلام/.test(q))
     return 'أَهْلاً وَسَهْلاً ! (Bonjour !) Je suis votre assistant arabe. Posez-moi une question sur les lettres, la grammaire, le vocabulaire ou les cours.';
   if (/merci|شكرا|thank/.test(q))
     return 'عَفْواً ! (De rien !) Bonne continuation dans votre apprentissage.';
-  return 'Je n\'ai pas de réponse précise à ça. Essayez des mots comme : alphabet, voyelles, racine, genre, pluriel, famille, chiffres, phrase nominale, passé…';
+  return 'Je n\'ai pas de réponse précise à ça. Essayez « comment dit-on girafe ? », « que veut dire كِتَاب ? », ou un thème : lettres solaires, pluriel brisé, négation, futur, annexion, heure, nombres, formes verbales…';
 }
 
 /* ══════════════════════════════════════════
@@ -460,9 +536,10 @@ let activeTheme = 'Tous';
 function renderVocab() {
   const filterEl = document.getElementById('vocab-filter');
   if (!filterEl || filterEl.dataset.built) return;
-  filterEl.innerHTML = VOCAB_THEMES.map(t =>
-    `<button class="lex-chip${t==='Tous'?' active':''}" onclick="setTheme('${t}')">${t}</button>`
-  ).join('');
+  filterEl.innerHTML = VOCAB_THEMES.map(t => {
+    const n = t === 'Tous' ? VOCAB.length : VOCAB.filter(v => v.theme === t).length;
+    return `<button class="lex-chip${t==='Tous'?' active':''}" data-t="${t}" onclick="setTheme('${t}')">${t} <small>${n}</small></button>`;
+  }).join('');
   filterEl.dataset.built = '1';
   filterVocabList('Tous');
 }
@@ -470,7 +547,7 @@ function renderVocab() {
 function setTheme(t) {
   activeTheme = t;
   document.querySelectorAll('#vocab-filter .lex-chip').forEach(c => {
-    c.classList.toggle('active', c.textContent === t);
+    c.classList.toggle('active', c.dataset.t === t);
   });
   filterVocabList(t);
 }
@@ -478,17 +555,24 @@ function setTheme(t) {
 function filterVocabList(theme) {
   const listEl = document.getElementById('vocab-list');
   if (!listEl) return;
-  const items = theme === 'Tous' ? VOCAB : VOCAB.filter(e => e.theme === theme);
-  listEl.innerHTML = items.map(e=>`
+  const qEl = document.getElementById('vocab-q');
+  const raw = qEl ? qEl.value.trim() : '';
+  const q = stripAccents(raw), qa = stripHarakat(raw);
+  let items = theme === 'Tous' ? VOCAB : VOCAB.filter(e => e.theme === theme);
+  if (raw) items = items.filter(e => stripAccents(e.mean + ' ' + e.read + ' ' + (e.note || '')).includes(q) || (qa && stripHarakat(e.term).includes(qa)));
+  const countEl = document.getElementById('vocab-count');
+  if (countEl) countEl.textContent = items.length + (items.length > 1 ? ' mots' : ' mot');
+  listEl.innerHTML = items.length ? items.map(e=>`
     <div class="vocab-row">
       <div class="vr-ar">${e.term}</div>
       <div class="vr-info">
         <div class="vr-read">${e.read}</div>
         <div class="vr-mean">${e.mean}</div>
+        ${e.note ? `<div class="vr-note">${e.note}</div>` : ''}
       </div>
       <div class="vr-theme">${e.theme}</div>
     </div>
-  `).join('');
+  `).join('') : '<div class="search-empty">Aucun mot ne correspond.</div>';
 }
 
 /* ══════════════════════════════════════════

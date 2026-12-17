@@ -392,6 +392,23 @@ table.ar-table .at-tip{font-size:.8rem;color:var(--mute)}
 .vr-mean{font-size:.96rem;font-weight:500}
 .vr-read{font-size:.84rem;color:var(--mute);font-style:italic}
 .vr-theme{display:none}
+.vr-note{font-size:.78rem;color:var(--mute2);margin-top:2px;order:-1}
+.vocab-tools{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.vocab-search{flex:1;margin-bottom:0}
+.vocab-count{font-size:.8rem;color:var(--mute);white-space:nowrap}
+.lex-chip small{font-size:.72em;opacity:.6;margin-left:2px}
+.qcm-group{grid-column:1/-1;font-size:.7rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:22px 0 2px}
+.qcm-group:first-child{margin-top:0}
+.ld-forms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 8px;direction:rtl}
+.ldf{direction:ltr;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 6px 12px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.ldf-ar{font-family:var(--arab);font-size:2.3rem;line-height:1.5;color:var(--gold2)}
+.ldf-lab{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.ldf-note{font-size:.86rem;color:var(--mute);line-height:1.55;margin:0 2px 4px}
+.ldf-note b{color:var(--text);font-weight:500}
+.ld-example + .ld-example{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.ld-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.ld-nav button{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:100px;padding:10px 16px;font-size:.85rem;color:var(--text)}
+.ld-nav button:hover{border-color:rgba(201,169,106,.4)}
 
 /* ══════════ Responsive ══════════ */
 @media(max-width:860px){
@@ -476,12 +493,12 @@ table.ar-table .at-tip{font-size:.8rem;color:var(--mute)}
       <h2>Tout ce qu'il faut pour lire, écrire et comprendre.</h2>
     </div>
     <div class="features">
-      <div class="feat glass"><svg class="i"><use href="#i-alpha"/></svg><h3>Alphabet interactif</h3><p>Les 28&nbsp;lettres, leur prononciation, leurs liaisons et un mot d'exemple.</p></div>
-      <div class="feat glass"><svg class="i"><use href="#i-child"/></svg><h3>Niveau Enfant</h3><p>5&nbsp;leçons progressives : alphabet, voyelles, famille, chiffres et couleurs.</p></div>
-      <div class="feat glass"><svg class="i"><use href="#i-cap"/></svg><h3>Niveau Adulte</h3><p>6&nbsp;leçons : écriture, harakat, racine trilitère, grammaire et conjugaison.</p></div>
-      <div class="feat glass"><svg class="i"><use href="#i-check"/></svg><h3>QCM corrigés</h3><p>3&nbsp;séries de 15&nbsp;questions, avec l'explication de chaque réponse.</p></div>
-      <div class="feat glass"><svg class="i"><use href="#i-book"/></svg><h3>Vocabulaire</h3><p>Famille, chiffres, couleurs, corps, nourriture, maison et verbes essentiels.</p></div>
-      <div class="feat glass"><svg class="i"><use href="#i-chat"/></svg><h3>Assistant</h3><p>Une question sur une lettre, une règle ou un mot ? L'assistant vous répond.</p></div>
+      <div class="feat glass"><svg class="i"><use href="#i-alpha"/></svg><h3>Alphabet interactif</h3><p>Les 28&nbsp;lettres, leurs 4&nbsp;formes, leur prononciation et 4&nbsp;mots d'exemple chacune.</p></div>
+      <div class="feat glass"><svg class="i"><use href="#i-child"/></svg><h3>Niveau Enfant</h3><p>20&nbsp;leçons : salutations, animaux, école, nombres, métiers, une première histoire…</p></div>
+      <div class="feat glass"><svg class="i"><use href="#i-cap"/></svg><h3>Niveau Adulte</h3><p>40&nbsp;leçons : grammaire complète, dialogues de la vie courante, contes et presse.</p></div>
+      <div class="feat glass"><svg class="i"><use href="#i-check"/></svg><h3>QCM corrigés</h3><p>50&nbsp;séries, 750&nbsp;questions, une série par leçon, chaque réponse expliquée.</p></div>
+      <div class="feat glass"><svg class="i"><use href="#i-book"/></svg><h3>Vocabulaire</h3><p>Plus de 700&nbsp;mots en 7&nbsp;thèmes, avec pluriels et verbes au présent.</p></div>
+      <div class="feat glass"><svg class="i"><use href="#i-chat"/></svg><h3>Assistant</h3><p>Une règle, une expression ou « comment dit-on… ? » : l'assistant vous répond.</p></div>
     </div>
   </section>
 
@@ -495,10 +512,10 @@ table.ar-table .at-tip{font-size:.8rem;color:var(--mute)}
       <div class="price-main">19&nbsp;€<small>/ mois</small></div>
       <p class="price-note">Sans engagement, sans carte bancaire pour essayer.</p>
       <ul class="price-list">
-        <li><svg class="i"><use href="#i-tick"/></svg>Alphabet complet, 28&nbsp;lettres</li>
-        <li><svg class="i"><use href="#i-tick"/></svg>11&nbsp;leçons, niveaux enfant et adulte</li>
-        <li><svg class="i"><use href="#i-tick"/></svg>3&nbsp;séries de QCM, 45&nbsp;questions</li>
-        <li><svg class="i"><use href="#i-tick"/></svg>Plus de 60&nbsp;mots de vocabulaire</li>
+        <li><svg class="i"><use href="#i-tick"/></svg>Alphabet complet, 28&nbsp;lettres et leurs 4&nbsp;formes</li>
+        <li><svg class="i"><use href="#i-tick"/></svg>60&nbsp;leçons, niveaux enfant et adulte</li>
+        <li><svg class="i"><use href="#i-tick"/></svg>50&nbsp;séries de QCM, 750&nbsp;questions</li>
+        <li><svg class="i"><use href="#i-tick"/></svg>Plus de 700&nbsp;mots de vocabulaire</li>
         <li><svg class="i"><use href="#i-tick"/></svg>Assistant et suivi de progression</li>
       </ul>
       <button class="btn-big" onclick="openLogin('register')">Commencer gratuitement</button>
@@ -601,7 +618,7 @@ table.ar-table .at-tip{font-size:.8rem;color:var(--mute)}
     <!-- QCM -->
     <section class="view" id="view-qcm">
       <button class="back" onclick="goto('home')"><svg class="i"><use href="#i-back"/></svg>Accueil</button>
-      <div class="view-head"><div><span class="eyebrow">3&nbsp;séries · 45&nbsp;questions</span><h2>Testez-vous</h2></div></div>
+      <div class="view-head"><div><span class="eyebrow">50&nbsp;séries · 750&nbsp;questions</span><h2>Testez-vous</h2></div></div>
       <div class="qcm-series-grid" id="qcm-series-grid"></div>
     </section>
     <section class="view" id="view-qcm-play">
@@ -650,6 +667,7 @@ table.ar-table .at-tip{font-size:.8rem;color:var(--mute)}
     <section class="view" id="view-vocab">
       <button class="back" onclick="goto('home')"><svg class="i"><use href="#i-back"/></svg>Accueil</button>
       <div class="view-head"><div><span class="eyebrow">Par thème</span><h2>Vocabulaire</h2></div></div>
+      <div class="vocab-tools"><div class="search-wrap vocab-search"><svg class="i"><use href="#i-search"/></svg><input id="vocab-q" placeholder="Chercher un mot (français, arabe, lecture)…" oninput="filterVocabList(activeTheme)" autocomplete="off"/></div><span class="vocab-count" id="vocab-count"></span></div>
       <div class="lex-filter" id="vocab-filter"></div>
       <div id="vocab-list"></div>
     </section>
@@ -665,7 +683,20 @@ table.ar-table .at-tip{font-size:.8rem;color:var(--mute)}
   <div class="letter-body" id="letter-detail-body"></div>
 </div>
 
-<script src="data.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="data.js?v=5"></script>
+<script src="content/helpers.js?v=5"></script>
+<script src="content/vocab.js?v=5"></script>
+<script src="content/lettres.js?v=5"></script>
+<script src="content/cours-enfant.js?v=5"></script>
+<script src="content/cours-adulte-1.js?v=5"></script>
+<script src="content/cours-adulte-2.js?v=5"></script>
+<script src="content/cours-2-enfant.js?v=5"></script>
+<script src="content/cours-2-adulte.js?v=5"></script>
+<script src="content/qcm-enfant.js?v=5"></script>
+<script src="content/qcm-adulte-1.js?v=5"></script>
+<script src="content/qcm-adulte-2.js?v=5"></script>
+<script src="content/qcm-2.js?v=5"></script>
+<script src="content/chat.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

@@ -364,7 +364,8 @@ function renderDashboard() {
   `;
 
   const scoresEl = document.getElementById('dash-qcm-scores');
-  if (scoresEl) scoresEl.innerHTML = scores.map(s => {
+  const played = scores.filter(s => s.best !== null);
+  if (scoresEl) scoresEl.innerHTML = (played.length ? '' : '<p class="dash-empty">Aucune série jouée pour l\'instant. Lancez-en une depuis l\'onglet QCM.</p>') + played.map(s => {
     const pct = s.best !== null ? Math.round((s.best/15)*100) : 0;
     return `<div class="prog-row">
       <span class="pr-label">${s.title}</span>
@@ -558,7 +559,8 @@ function filterVocabList(theme) {
   const qEl = document.getElementById('vocab-q');
   const raw = qEl ? qEl.value.trim() : '';
   const q = stripAccents(raw), qa = stripHarakat(raw);
-  let items = theme === 'Tous' ? VOCAB : VOCAB.filter(e => e.theme === theme);
+  let items = (theme === 'Tous' || raw) ? VOCAB : VOCAB.filter(e => e.theme === theme);
+  document.querySelectorAll('#vocab-filter .lex-chip').forEach(c => c.classList.toggle('active', raw ? c.dataset.t === 'Tous' : c.dataset.t === theme));
   if (raw) items = items.filter(e => stripAccents(e.mean + ' ' + e.read + ' ' + (e.note || '')).includes(q) || (qa && stripHarakat(e.term).includes(qa)));
   const countEl = document.getElementById('vocab-count');
   if (countEl) countEl.textContent = items.length + (items.length > 1 ? ' mots' : ' mot');
@@ -643,10 +645,23 @@ document.addEventListener('DOMContentLoaded', () => {
     mq.innerHTML = row + row;
   }
   typoPass(document.body);
-  new MutationObserver(muts => muts.forEach(m => m.addedNodes.forEach(n => {
-    if (n.nodeType === 1) typoPass(n);
-    else if (n.nodeType === 3 && n.parentElement) typoPass(n.parentElement);
-  }))).observe(document.body, { childList: true, subtree: true });
+  /* Passe typographique groupée : on regroupe les nœuds ajoutés, on ignore les espaces
+     vides et les éléments déjà couverts, puis on traite une seule fois par image. */
+  const pending = new Set();
+  let scheduled = false;
+  const flush = () => {
+    scheduled = false;
+    const roots = [...pending].filter(el => el.isConnected);
+    pending.clear();
+    roots.filter(el => !roots.some(o => o !== el && o.contains(el))).forEach(typoPass);
+  };
+  new MutationObserver(muts => {
+    muts.forEach(m => m.addedNodes.forEach(n => {
+      if (n.nodeType === 1) { if (!n.classList.contains('ar-in') && !n.classList.contains('gl')) pending.add(n); }
+      else if (n.nodeType === 3 && n.parentElement && /\S/.test(n.nodeValue) && !n.parentElement.closest('.ar-in,.gl')) pending.add(n.parentElement);
+    }));
+    if (pending.size && !scheduled) { scheduled = true; requestAnimationFrame(flush); }
+  }).observe(document.body, { childList: true, subtree: true });
 
   ['login-user','login-pass'].forEach(id => {
     const el = document.getElementById(id);

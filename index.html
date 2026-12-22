@@ -7,7 +7,7 @@
 <title>ArabLearn — Apprendre l'arabe littéraire</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Inter:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Amiri+Quran&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Amiri+Quran&display=swap" rel="stylesheet"/>
 <style>
 :root{
   --ink:#0b0d12;--ink2:#10131a;
@@ -18,7 +18,7 @@
   --good:#6fcf97;--goodd:rgba(111,207,151,.12);
   --warm:#e0875a;--warmd:rgba(224,135,90,.12);
   --r:20px;
-  --serif:'Bodoni Moda',Georgia,serif;
+  --serif:'Inter',system-ui,-apple-system,sans-serif;
   --sans:'Inter',system-ui,-apple-system,sans-serif;
   --arab:'Noto Naskh Arabic','Geeza Pro',serif;
   --shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.09);
@@ -536,6 +536,19 @@ table.ar-table .at-tip{font-size:.8rem;color:var(--mute)}
 .ayah-play{position:absolute;left:14px;top:18px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--gold2);font-size:.7rem;display:grid;place-items:center}
 .ayah-play:hover,.ayah.playing .ayah-play{border-color:var(--gold);background:rgba(201,169,106,.15)}
 
+/* ══════════ Lisibilité : titres en Inter ══════════ */
+.hero h1,.section-head h2,.modal-box h2,.view-head h2,.home-welcome .wname,.letter-detail-name,.cours-head h2,.sr-head h2,.qcm-result-box h3,.eval-card h3{font-weight:700;letter-spacing:-.025em}
+.feat h3,.cc-title,h3.h2b,.sc-title,.qcm-question,.exam-card h3,.ex-q{font-weight:600;letter-spacing:-.015em}
+.hero h1{line-height:1.08}
+.hero h1 em{font-style:normal}
+.lead{font-style:normal;font-size:1.05rem;font-weight:500;line-height:1.65}
+.quote figcaption span{font-style:normal;font-weight:500;font-size:1rem}
+.logo{font-weight:500;letter-spacing:.32em;font-size:.95rem}
+.qcm-question{font-size:clamp(1.25rem,3.2vw,1.55rem);line-height:1.4}
+.cc-title{font-size:1.15rem}
+h3.h2b{font-size:1.3rem}
+.ex-q{font-size:1.08rem;line-height:1.5}
+
 /* ══════════ Responsive ══════════ */
 @media(max-width:860px){
   .features{grid-template-columns:1fr 1fr}
@@ -862,27 +875,27 @@ table.ar-table .at-tip{font-size:.8rem;color:var(--mute)}
   <div class="letter-body" id="letter-detail-body"></div>
 </div>
 
-<script src="data.js?v=12"></script>
-<script src="content/helpers.js?v=12"></script>
-<script src="content/vocab.js?v=12"></script>
-<script src="content/lettres.js?v=12"></script>
-<script src="content/cours-enfant.js?v=12"></script>
-<script src="content/cours-adulte-1.js?v=12"></script>
-<script src="content/cours-adulte-2.js?v=12"></script>
-<script src="content/cours-2-enfant.js?v=12"></script>
-<script src="content/cours-2-adulte.js?v=12"></script>
-<script src="content/qcm-enfant.js?v=12"></script>
-<script src="content/qcm-adulte-1.js?v=12"></script>
-<script src="content/qcm-adulte-2.js?v=12"></script>
-<script src="content/qcm-2.js?v=12"></script>
-<script src="content/chat.js?v=12"></script>
-<script src="content/religion-glossaire.js?v=12"></script>
-<script src="content/croyance-1.js?v=12"></script>
-<script src="content/croyance-2.js?v=12"></script>
-<script src="content/fiqh-1.js?v=12"></script>
-<script src="content/fiqh-2.js?v=12"></script>
-<script src="app.js?v=12"></script>
-<script src="modules.js?v=12"></script>
-<script src="juz.js?v=14"></script>
+<script src="data.js?v=15"></script>
+<script src="content/helpers.js?v=15"></script>
+<script src="content/vocab.js?v=15"></script>
+<script src="content/lettres.js?v=15"></script>
+<script src="content/cours-enfant.js?v=15"></script>
+<script src="content/cours-adulte-1.js?v=15"></script>
+<script src="content/cours-adulte-2.js?v=15"></script>
+<script src="content/cours-2-enfant.js?v=15"></script>
+<script src="content/cours-2-adulte.js?v=15"></script>
+<script src="content/qcm-enfant.js?v=15"></script>
+<script src="content/qcm-adulte-1.js?v=15"></script>
+<script src="content/qcm-adulte-2.js?v=15"></script>
+<script src="content/qcm-2.js?v=15"></script>
+<script src="content/chat.js?v=15"></script>
+<script src="content/religion-glossaire.js?v=15"></script>
+<script src="content/croyance-1.js?v=15"></script>
+<script src="content/croyance-2.js?v=15"></script>
+<script src="content/fiqh-1.js?v=15"></script>
+<script src="content/fiqh-2.js?v=15"></script>
+<script src="app.js?v=15"></script>
+<script src="modules.js?v=15"></script>
+<script src="juz.js?v=15"></script>
 </body>
 </html>
